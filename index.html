@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2307101a%22/><path d=%22M7 22l7-12h5l6 12h-5l-1-3h-7l-2 3z%22 fill=%22%23ff4b31%22/></svg>" />
+    <title>NIGHT//DRIVE</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="flash"></div><canvas id="game"></canvas>
+      <header class="topbar">
+        <div class="brand"><b>NIGHT</b><i>//</i> DRIVE</div>
+        <div class="stats"><div><small>ДЕНЬГИ</small><strong id="money">₽ 48,250</strong></div><div><small>РЕПУТАЦИЯ</small><strong id="rep">LVL 07</strong></div></div>
+      </header>
+      <aside class="left-tools">
+        <button class="tool active" id="driveBtn" title="Свободная езда">01</button>
+        <button class="tool" id="raceBtn" title="Уличная гонка">02</button>
+        <button class="tool" id="timeBtn" title="Заезд на время">03</button>
+        <button class="tool" id="cameraBtn" title="Сменить камеру">04</button>
+      </aside>
+      <section class="race-panel" id="racePanel">
+        <small id="raceType">УЛИЧНАЯ ГОНОЧНАЯ ПРОГРАММА</small><strong id="raceName">MIDNIGHT EXPRESS</strong>
+        <div class="race-progress"><span id="raceProgress"></span></div>
+        <div class="race-meta"><span><small>ЧЕКПОИНТ</small><b id="checkpoint">— / 8</b></span><span><small>ВРЕМЯ</small><b id="timer">00:00.000</b></span></div>
+      </section>
+      <div class="minimap-wrap"><canvas id="minimap" width="220" height="220"></canvas><div class="compass">N</div></div>
+      <section class="telemetry"><div class="gear" id="gear">1</div><div class="speed"><strong id="speed">000</strong><small>KM/H</small></div><div class="rpm"><div class="rpm-bars" id="rpmBars"></div><small>RPM x1000</small></div></section>
+      <div class="damage"><small>СОСТОЯНИЕ</small><div><span id="damageBar"></span></div></div>
+      <nav class="bottom-nav"><button id="freeBtn" class="active">СВОБОДНАЯ ЕЗДА</button><button id="garageBtn">ГАРАЖ</button><button id="weatherBtn">ПОГОДА: ДОЖДЬ</button></nav>
+      <div class="hint">WASD — управление · C — камера · R — рестарт</div>
+      <div class="modal" id="garageModal">
+        <div class="garage-card">
+          <button class="close" id="closeGarage">×</button><small>КОЛЛЕКЦИЯ</small><h2>ВЫБЕРИТЕ АВТОМОБИЛЬ</h2>
+          <div class="car-grid" id="carGrid"></div>
+          <div class="customize"><span>ЦВЕТ КУЗОВА</span><div class="swatches">
+            <button data-color="#0b0d10" style="--swatch:#0b0d10"></button><button data-color="#d6d8dc" style="--swatch:#d6d8dc"></button><button data-color="#b51e2f" style="--swatch:#b51e2f"></button><button data-color="#125ca4" style="--swatch:#125ca4"></button><button data-color="#d6a400" style="--swatch:#d6a400"></button><button data-color="#5aa65b" style="--swatch:#5aa65b"></button>
+          </div></div>
+        </div>
+      </div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
